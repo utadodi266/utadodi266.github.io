@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主人惩罚属下暗卫犯错_暗卫角色扮演规则_主仆暗卫题材</title>
+<meta name="description" content="主人惩罚属下暗卫犯错主题设定站，梳理主仆身份秩序、暗卫失职场景、惩处仪式细节与角色扮演规则，帮助玩家构建有张力且边界清晰的暗卫故事。">
+<meta name="keywords" content="主人惩罚属下暗卫犯错,暗卫,主仆,角色扮演,惩罚仪式">
+<meta property="og:title" content="主人惩罚属下暗卫犯错">
+<meta property="og:description" content="暗卫犯了错，主人如何处置？完整梳理身份秩序、失职场景与惩处仪式的情节素材站。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#141821;
+  --ink-soft:#1e2430;
+  --ink-line:#2c3444;
+  --paper:#f4f1ec;
+  --paper-dim:#e6e1d8;
+  --gold:#c9a227;
+  --gold-soft:#e3c66a;
+  --crimson:#a3242c;
+  --crimson-soft:#d4555c;
+  --text:#20242c;
+  --text-dim:#5a6170;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(20,24,33,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,"Microsoft YaHei",serif;
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.85;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.02em}
+h3{font-size:clamp(1.1rem,1.8vw,1.32rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.2em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.container{width:min(1160px,92vw);margin:0 auto}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:linear-gradient(180deg,rgba(20,24,33,.97),rgba(20,24,33,.9));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--ink-line);
+}
+.topbar-inner{
+  display:flex;align-items:center;gap:1rem;
+  width:min(1160px,92vw);margin:0 auto;
+  min-height:64px;padding:.5rem 0;
+}
+.logo{
+  font-size:clamp(1rem,1.7vw,1.2rem);
+  font-weight:700;letter-spacing:.06em;
+  color:var(--gold-soft);
+  white-space:nowrap;
+}
+.logo span{color:#f0ece4;font-weight:400;font-size:.78em;letter-spacing:.14em;margin-left:.4em}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem}
+.nav a{
+  color:#d9d5cd;padding:.5rem .82rem;border-radius:8px;
+  font-size:.95rem;transition:color .25s,background .25s;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--gold-soft);background:rgba(201,162,39,.13)}
+.nav a.is-active{color:#141821;background:var(--gold);font-weight:600}
+.nav-toggle{
+  display:none;margin-left:auto;
+  background:transparent;border:1px solid var(--ink-line);color:var(--gold-soft);
+  border-radius:9px;padding:.45rem .8rem;font-size:1rem;cursor:pointer;
+  font-family:inherit;
+}
+.nav-toggle:hover{background:rgba(201,162,39,.15)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 520px at 78% -12%,rgba(163,36,44,.55),transparent 62%),
+             radial-gradient(900px 480px at 8% 110%,rgba(201,162,39,.3),transparent 60%),
+             linear-gradient(160deg,#141821 0%,#1c2331 55%,#141821 100%);
+  color:#eceae4;
+  padding:clamp(3rem,7vw,5.6rem) 0 clamp(2.6rem,6vw,4.6rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);
+}
+.hero-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.6vw,3.15rem);
+  letter-spacing:.03em;color:#fff;
+  text-shadow:0 4px 24px rgba(0,0,0,.45);
+}
+.hero h1 em{font-style:normal;color:var(--gold-soft)}
+.hero-sub{color:#c8c4bb;font-size:clamp(1rem,1.5vw,1.12rem);max-width:36em}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 1.8rem;padding:0;list-style:none}
+.hero-tags li{
+  border:1px solid rgba(201,162,39,.5);color:var(--gold-soft);
+  border-radius:999px;padding:.24rem .85rem;font-size:.85rem;
+  background:rgba(201,162,39,.08);
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  border-radius:999px;padding:.72rem 1.5rem;font-size:.96rem;
+  font-family:inherit;cursor:pointer;border:1px solid transparent;
+  transition:transform .2s,background .25s,color .25s,box-shadow .25s;
+}
+.btn-primary{background:var(--crimson);color:#fff;box-shadow:0 8px 22px rgba(163,36,44,.4)}
+.btn-primary:hover{background:var(--crimson-soft);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(240,236,228,.4);color:#f0ece4}
+.btn-ghost:hover{background:rgba(240,236,228,.12);transform:translateY(-2px)}
+
+/* 印章卡片 */
+.seal-card{
+  background:rgba(244,241,236,.06);
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:var(--radius);
+  padding:1.4rem 1.5rem;
+  backdrop-filter:blur(4px);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+.seal-card h2{font-size:1.05rem;color:var(--gold-soft);letter-spacing:.14em;margin-bottom:.9rem}
+.seal-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;font-size:.94rem}
+.seal-card dt{color:#9aa1af;white-space:nowrap}
+.seal-card dd{margin:0;color:#e8e4dc}
+
+/* ---------- 通用 section ---------- */
+section{padding:clamp(2.6rem,5.5vw,4.6rem) 0}
+.section-head{max-width:60ch;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.28em;
+  color:var(--crimson);border-bottom:1px solid rgba(163,36,44,.4);
+  padding-bottom:.25rem;margin-bottom:.9rem;
+}
+.section-head p{color:var(--text-dim)}
+.bg-alt{background:linear-gradient(180deg,#efece5,#f4f1ec)}
+
+/* ---------- 秩序三栏 ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem}
+.card{
+  background:#fff;border:1px solid var(--paper-dim);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;box-shadow:0 2px 10px rgba(20,24,33,.05);
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(201,162,39,.6)}
+.card .num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:2.2rem;height:2.2rem;border-radius:50%;
+  background:var(--ink);color:var(--gold-soft);
+  font-size:.9rem;margin-bottom:.9rem;letter-spacing:.04em;
+}
+.card p{color:var(--text-dim);font-size:.95rem;margin-bottom:0}
+
+/* ---------- 场景筛选 ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.6rem;
+}
+.filter-bar label{font-size:.9rem;color:var(--text-dim);letter-spacing:.08em}
+.chip{
+  border:1px solid var(--paper-dim);background:#fff;color:var(--text);
+  border-radius:999px;padding:.4rem 1rem;font-size:.88rem;cursor:pointer;
+  font-family:inherit;transition:all .22s;
+}
+.chip:hover{border-color:var(--gold);color:#8a6d12}
+.chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--gold-soft);font-weight:600}
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem}
+.scene{
+  background:#fff;border:1px solid var(--paper-dim);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .28s,box-shadow .28s;
+}
+.scene:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.scene img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.scene-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.scene-tag{
+  align-self:flex-start;font-size:.76rem;letter-spacing:.12em;
+  color:var(--crimson);background:rgba(163,36,44,.08);
+  border-radius:6px;padding:.16rem .6rem;margin-bottom:.7rem;
+}
+.scene h3{margin-bottom:.5rem}
+.scene p{color:var(--text-dim);font-size:.94rem;flex:1}
+.scene-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px dashed var(--paper-dim);padding-top:.8rem;margin-top:.4rem;
+  font-size:.85rem;color:var(--text-dim);
+}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:transparent;border:1px solid var(--paper-dim);border-radius:999px;
+  padding:.28rem .8rem;font-family:inherit;font-size:.85rem;cursor:pointer;
+  color:var(--text-dim);transition:all .22s;
+}
+.like-btn:hover{border-color:var(--crimson);color:var(--crimson)}
+.like-btn.is-liked{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.like-btn.is-liked .heart{transform:scale(1.15)}
+.heart{display:inline-block;transition:transform .25s}
+
+/* ---------- 仪式流程 ---------- */
+.ritual{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,2.8rem);align-items:center;
+}
+.ritual-figure{
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--paper-dim);
+}
+.steps{list-style:none;padding:0;margin:0;counter-reset:step}
+.steps li{
+  position:relative;padding:0 0 1.15rem 3rem;
+  counter-increment:step;
+  font-size:.96rem;color:var(--text-dim);
+}
+.steps li::before{
+  content:counter(step,decimal-leading-zero);
+  position:absolute;left:0;top:0;
+  font-family:Georgia,serif;font-size:.95rem;font-weight:700;
+  color:var(--gold);background:rgba(201,162,39,.12);
+  width:2rem;height:2rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.steps li strong{color:var(--text);display:block;margin-bottom:.15rem;font-size:1rem}
+.steps li:not(:last-child)::after{
+  content:"";position:absolute;left:1rem;top:2.1rem;bottom:.2rem;
+  width:1px;background:linear-gradient(180deg,rgba(201,162,39,.5),transparent);
+}
+
+/* ---------- 心理解析 ---------- */
+.psy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.psy{
+  background:linear-gradient(160deg,#1b2130,#141821);
+  color:#dcd8d0;border-radius:var(--radius);padding:1.4rem 1.35rem;
+  border:1px solid var(--ink-line);
+  transition:transform .28s,border-color .28s;
+}
+.psy:hover{transform:translateY(-5px);border-color:var(--gold)}
+.psy h3{color:var(--gold-soft);font-size:1.05rem}
+.psy p{font-size:.92rem;color:#b3b9c5;margin-bottom:0}
+
+/* ---------- 互动区 ---------- */
+.interact{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem}
+.panel{
+  background:#fff;border:1px solid var(--paper-dim);
+  border-radius:var(--radius);padding:1.4rem;box-shadow:0 2px 10px rgba(20,24,33,.05);
+}
+.panel h3{font-size:1.08rem;margin-bottom:.9rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.toolbar .btn{border-radius:9px;padding:.5rem 1rem;font-size:.88rem}
+.btn-outline{background:#fff;border-color:var(--paper-dim);color:var(--text)}
+.btn-outline:hover{border-color:var(--gold);color:#8a6d12;background:rgba(201,162,39,.08)}
+.btn-save.is-saved{background:var(--ink);border-color:var(--ink);color:var(--gold-soft)}
+.author-card{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+.author-card img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.author-card .name{font-weight:700}
+.author-card .role{font-size:.84rem;color:var(--text-dim)}
+.comment-list{list-style:none;padding:0;margin:1rem 0 0}
+.comment-list li{
+  border-top:1px dashed var(--paper-dim);padding:.7rem 0;font-size:.9rem;color:var(--text-dim);
+}
+.comment-list li b{color:var(--text)}
+.comment-more{color:var(--crimson);cursor:pointer;font-size:.88rem;background:none;border:none;font-family:inherit;padding:0}
+.comment-more:hover{text-decoration:underline}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.75rem}
+.faq-item{background:#fff;border:1px solid var(--paper-dim);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  font-size:1rem;padding:1rem 1.2rem;cursor:pointer;color:var(--text);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  transition:background .22s;
+}
+.faq-q:hover{background:rgba(201,162,39,.08)}
+.faq-q .sign{color:var(--crimson);font-size:1.2rem;transition:transform .25s;flex:none}
+.faq-item.is-open .sign{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;
+  padding:0 1.2rem;
+}
+.faq-item.is-open .faq-a{max-height:340px;padding:0 1.2rem 1.1rem}
+.faq-a p{color:var(--text-dim);font-size:.94rem;margin:0}
+
+/* ---------- 图片墙 ---------- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem}
+.gallery figure{margin:0;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--paper-dim)}
+.gallery img{aspect-ratio:1/1;object-fit:cover;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.07)}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(180deg,transparent,rgba(20,24,33,.85));
+  color:#f0ece4;padding:1.4rem .8rem .6rem;font-size:.82rem;
+}
+
+/* ---------- 页脚 ---------- */
+footer{
+  background:#141821;color:#a9b0bd;
+  padding:clamp(2.2rem,4vw,3.2rem) 0 1.6rem;
+  border-top:3px solid var(--crimson);
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h4{color:var(--gold-soft);font-size:1rem;margin:0 0 .8rem;letter-spacing:.06em}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.5rem;font-size:.9rem}
+footer a:hover{color:var(--gold-soft)}
+.foot-bottom{
+  border-top:1px solid var(--ink-line);margin-top:1.8rem;padding-top:1rem;
+  font-size:.83rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between;
+}
+
+/* ---------- 弹窗 / Toast / 回顶 ---------- */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(14,17,24,.68);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:1.2rem;
+}
+.modal-mask.is-open{display:flex}
+.modal{
+  background:var(--paper);border-radius:16px;max-width:520px;width:100%;
+  padding:1.6rem 1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.5);
+  border-top:4px solid var(--crimson);animation:pop .28s ease;
+}
+@keyframes pop{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal h3{margin-bottom:.6rem}
+.modal p{color:var(--text-dim);font-size:.94rem}
+.modal textarea,.modal input{
+  width:100%;border:1px solid var(--paper-dim);border-radius:10px;
+  padding:.6rem .8rem;font-family:inherit;font-size:.92rem;background:#fff;color:var(--text);
+  margin-bottom:.8rem;resize:vertical;
+}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:var(--gold-soft);
+  padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:90;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--ink);color:var(--gold-soft);border:1px solid var(--ink-line);
+  cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font-family:inherit;
+}
+.to-top.is-show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--crimson);color:#fff}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .ritual{grid-template-columns:1fr}
+  .interact{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:16px}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;
+    background:#141821;border-bottom:1px solid var(--ink-line);
+    padding:.6rem .8rem 1rem;gap:.15rem;
+    display:none;
+  }
+  .nav.is-open{display:flex}
+  .nav a{padding:.7rem .9rem;border-radius:8px}
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding:2.4rem 0 2.8rem}
+  .card,.scene-body{padding:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#top">主人惩罚属下暗卫犯错<span>秩序档案</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 目录</button>
+    <nav class="nav" id="mainNav" aria-label="页内导航">
+      <a href="#order">身份秩序</a>
+      <a href="#scenes">失职场景</a>
+      <a href="#ritual">惩处仪式</a>
+      <a href="#mind">心理张力</a>
+      <a href="#dialogue">台词库</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>主人惩罚<em>属下暗卫犯错</em>：一场关于秩序与忠诚的叙事</h1>
+        <p class="hero-sub">暗卫不是普通的属下。他们藏于梁上、隐于暗处，以性命为主人挡下刀锋；正因如此，一旦失职、擅动或欺瞒，那份惩处便不只是责罚，而是一场“信任关系”的重建。本页梳理主仆身份秩序、暗卫失职的典型场景、惩处仪式的完整流程，以及这段关系里最动人的心理张力。</p>
+        <ul class="hero-tags">
+          <li>身份秩序</li>
+          <li>失职判定</li>
+          <li>惩处仪式</li>
+          <li>主仆张力</li>
+          <li>台词素材</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#scenes">查看失职场景</a>
+          <a class="btn btn-ghost" href="#ritual">了解惩处流程</a>
+        </div>
+      </div>
+      <aside class="seal-card" aria-label="档案摘要">
+        <h2>档案摘要</h2>
+        <dl>
+          <dt>叙事母题</dt><dd>忠诚 · 越界 · 责罚 · 释怀</dd>
+          <dt>核心关系</dt><dd>主人与暗卫的契约式主仆</dd>
+          <dt>场景基调</dt><dd>克制、肃穆、内部张力</dd>
+          <dt>常用道具</dt><dd>册记、令签、烛火、旧刃</dd>
+          <dt>适用取向</dt><dd>原创小说、剧本、角色扮演</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 身份秩序 ============ -->
+  <section id="order">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">壹 · 身份秩序</span>
+        <h2>主人与暗卫之间，先立规矩再谈情分</h2>
+        <p>写“主人惩罚属下暗卫犯错”，最容易失手的地方是把惩处写成情绪的宣泄。真正有说服力的叙事，往往先交代清楚：这份主仆关系靠什么维系，暗卫的权限到哪里，越界的代价又是什么。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>契约先于情谊</h3>
+          <p>暗卫入府第一日便签下死契：命是主人给的，也该为主人还。这份契约决定了主仆关系的地基——惩处不是羞辱，而是兑现条款。写清楚契约的存在，后面的责罚才有重量，否则读者只会觉得突兀。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>暗卫的权限边界</h3>
+          <p>暗卫被允许看见、听见，却不被允许评论；允许出手，却不被允许自作主张。权限的模糊地带恰恰是失职的高发区：擅自通报、私自追查、替主人决定一件事的先后顺序，都算越界。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>惩罚也受约束</h3>
+          <p>好的主仆叙事里，主人的惩罚同样有边界：不伤及性命，不毁其立身之本，不在外人面前折损其体面。暗卫可死，可罚，却不可被当作泄愤的器物。规矩双向成立，主仆秩序才稳。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 失职场景 ============ -->
+  <section id="scenes" class="bg-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">贰 · 失职场景</span>
+        <h2>暗卫犯错的六种典型情形</h2>
+        <p>下面按“失察 / 擅动 / 欺瞒”三类整理常见情形，可点击标签进行筛选。每一条都可直接改写为章节素材，点一下心形可记录你的取材偏好。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="场景筛选">
+        <label for="chips">筛选：</label>
+        <button class="chip is-on" data-filter="all">全部</button>
+        <button class="chip" data-filter="miss">失察</button>
+        <button class="chip" data-filter="act">擅动</button>
+        <button class="chip" data-filter="hide">欺瞒</button>
+      </div>
+
+      <div class="scene-grid" id="sceneGrid">
+        <article class="scene" data-cat="miss">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=70" alt="夜色中的庭院回廊，暗卫失察让外人接近主人的失职场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">失察</span>
+            <h3>巡夜疏漏，门外多了一行陌生脚印</h3>
+            <p>主人安歇的院落一夜无声，天明却在雪地上看见不属于府中任何人的脚印。暗卫跪在阶前，一句“属下失察”说得干净利落，却也堵死了所有辩解。此类情形的看点在“无声”二字：错误并不喧哗，代价却最沉。</p>
+            <div class="scene-meta">
+              <span>巡夜 / 疏漏</span>
+              <button class="like-btn" data-count="128"><span class="heart">♡</span><span class="like-num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-cat="act">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="冷色调的山道与积雪，暗卫擅自动身追击的越界场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">擅动</span>
+            <h3>未得令，擅自动身追出三十里</h3>
+            <p>听到风声便离了岗位，追了三座山头，擒回一名可疑之人。成果漂亮，程序全错。擅动类错误最难判：主人既不能称赞，也不能全然否定，于是这场惩罚更像一次重申——规矩优先于功劳，属下不得替主人做决定。</p>
+            <div class="scene-meta">
+              <span>越界 / 未奉命</span>
+              <button class="like-btn" data-count="96"><span class="heart">♡</span><span class="like-num">96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-cat="hide">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="雾气弥漫的林间小径，暗卫隐瞒伤势的欺瞒场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">欺瞒</span>
+            <h3>藏着伤口不说，直到血浸透衣袖</h3>
+            <p>为免主人分心，暗卫把箭伤说成擦伤。三日后主人翻到染血的旧衣，才知那夜他几乎站不稳。欺瞒类情形里，动机往往是护主，惩罚却照旧——因为一旦暗卫开始独自承担，主仆之间的信息链就断了。</p>
+            <div class="scene-meta">
+              <span>隐瞒 / 伤势</span>
+              <button class="like-btn" data-count="175"><span class="heart">♡</span><span class="like-num">175</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-cat="miss">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=70" alt="薄暮下的远山轮廓，暗卫未曾察觉刺客潜伏的失察场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">失察</span>
+            <h3>梁上有人，他却先看见了自己的刀</h3>
+            <p>刺客潜伏三日，暗卫只盯着明处的动静，忘了最危险的位置往往最安静。事后主人只说了两句：一句问“你当时在想什么”，一句道“把册记取来”。失察的惩戒常以问话开始，以冷处理收尾。</p>
+            <div class="scene-meta">
+              <span>守备 / 视线</span>
+              <button class="like-btn" data-count="87"><span class="heart">♡</span><span class="like-num">87</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-cat="act">
+          <img src="https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=800&q=70" alt="黄昏时分的城门与长街，暗卫私自处置人犯的越界场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">擅动</span>
+            <h3>私自处置，不留活口也不留活证</h3>
+            <p>为了让主人的处境干净，暗卫动手抹掉了一个人的存在。主人震怒的不是杀人，而是证据链断了、后患被埋进了暗处。这类惩罚往往最重，因为它触及的不是失职，而是“以护主之名的擅断”。</p>
+            <div class="scene-meta">
+              <span>私断 / 灭口</span>
+              <button class="like-btn" data-count="143"><span class="heart">♡</span><span class="like-num">143</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-cat="hide">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=70" alt="密林深处的光束，暗卫受命隐瞒行踪引起的欺瞒场景" loading="lazy">
+          <div class="scene-body">
+            <span class="scene-tag">欺瞒</span>
+            <h3>奉了旧主之命，隐瞒新主的行踪</h3>
+            <p>旧主与新主之间，暗卫被夹在中间，两头都想保，于是两头都骗。这是主仆叙事里最复杂的一种错：既是忠诚，也是背叛。主人惩罚属下暗卫犯错时，最难的不是罚，而是决定要不要再信一次。</p>
+            <div class="scene-meta">
+              <span>两难 / 立场</span>
+              <button class="like-btn" data-count="212"><span class="heart">♡</span><span class="like-num">212</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 惩处仪式 ============ -->
+  <section id="ritual">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">叁 · 惩处仪式</span>
+        <h2>从问话到收册：一场完整的惩处流程</h2>
+        <p>有条不紊的流程，比任何激烈的场面都更能体现主仆关系的分量。以下五步是此类叙事中最稳妥的结构，可按需要增减。</p>
+      </div>
+      <div class="ritual">
+        <figure class="ritual-figure">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=70" alt="烛火照亮的书案与册记，主人记录暗卫过失的惩处仪式场景" loading="lazy">
+        </figure>
+        <ol class="steps">
+          <li><strong>传唤</strong>不遣旁人，只一句“进来”。暗卫自暗处现身，跪于堂中，席上只留一盏烛。空间一旦收窄，压力自然成立。</li>
+          <li><strong>问话</strong>主人先问事实，再问缘由，最后问一句“你可知错”。三问不得到齐，不进入下一环节，此步最见主人的克制。</li>
+          <li><strong>录册</strong>取来册记，将过失逐条写下，日期、经过、责任一一落笔。暗卫需在末尾按印——承认既定的记录，而非情绪的屈服。</li>
+          <li><strong>执行</strong>惩处以象征性为主：撤去近卫之职、换一柄钝刃、禁足于偏院三月。轻重有别，才有分寸感。</li>
+          <li><strong>收册</strong>事了之后，主人合上册记，说一句“下次记住”。不道歉，不安慰，也不追认亲近。仪式结束，秩序归位。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 心理张力 ============ -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">肆 · 心理张力</span>
+        <h2>惩罚之下，双方各在守什么</h2>
+        <p>主人惩罚属下暗卫犯错，表面是惩，内里是校准。下面四个视角，能帮你在写作时把人物的行为逻辑立住，避免角色变成执行命令的空壳。</p>
+      </div>
+      <div class="psy-grid">
+        <article class="psy">
+          <h3>主人的克制</h3>
+          <p>越是要紧的属下，越不能在旁人面前折损。主人的克制不是心软，而是知道这份关系一旦公开失衡，暗卫在府中便再难立足。克制本身，就是一种保护。</p>
+        </article>
+        <article class="psy">
+          <h3>暗卫的自我要求</h3>
+          <p>多数暗卫并不惧罚，他们怕的是被换掉。对他们而言，惩罚意味着仍被使用、仍被计入册中；真正的绝境是主人一句“不必了”，连罚都懒得罚。</p>
+        </article>
+        <article class="psy">
+          <h3>沉默的意义</h3>
+          <p>暗卫受罚时极少辩白，这不是驯顺，而是表达方式。他们的语言是动作：跪得笔直、应答干脆、事后加倍巡查。沉默里的信息量，往往大于台词。</p>
+        </article>
+        <article class="psy">
+          <h3>关系修复的时点</h3>
+          <p>惩罚结束不等于关系恢复。真正的修复常出现在某个不经意的瞬间：主人递过一件旧衣，或暗卫第一次主动开口报告伤势。写清这个时点，故事才有余味。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 台词库 + 互动 ============ -->
+  <section id="dialogue">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">伍 · 台词库与互动</span>
+        <h2>可复用的对话片段，以及你可以动手的地方</h2>
+        <p>下列片段按“问罪—应责—收束”排列，可直接嵌入章节。右侧面板提供收藏、复制、评论展开等操作，便于你收集素材。</p>
+      </div>
+
+      <div class="interact">
+        <div class="panel">
+          <h3>台词库</h3>
+          <p><strong>问罪：</strong>“你不必解释，我只想听你说一句——错在哪里。”</p>
+          <p><strong>应责：</strong>“属下知错。凡有疏漏，皆落在我身上，与旁人无干。”</p>
+          <p><strong>追问：</strong>“若我不问，你打算瞒到几时？”</p>
+          <p><strong>劝诫：</strong>“我罚你，是因为你还配站在我三丈之内。哪天我不罚了，你就该走了。”</p>
+          <p><strong>收束：</strong>“册上已记。明日天不亮，回你的位置去。”</p>
+          <p style="margin-bottom:0"><strong>暗卫回话：</strong>“属下记住了。下次若有差池，请主人当场取我性命。”</p>
+
+          <ul class="comment-list" id="commentList">
+            <li><b>夜巡者：</b>“我罚你，是因为你还配站在我三丈之内”——这句一次就把主仆张力立住了。</li>
+            <li><b>长巷听雪：</b>录册按印这个细节很有质感，比直接的责打更耐读。</li>
+            <li class="hidden-comment" hidden><b>三更灯：</b>暗卫不惧罚只怕被换掉，这个设定很真实，也很疼。</li>
+            <li class="hidden-comment" hidden><b>旧刃不磨：</b>建议再加一场“主人递旧衣”的收尾，关系修复会更有余味。</li>
+          </ul>
+          <button class="comment-more" id="commentMore">展开更多评论（+2）</button>
+        </div>
+
+        <div class="panel">
+          <h3>作者与工具</h3>
+          <div class="author-card">
+            <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=200&q=70" alt="暗卫题材作者头像，立于烛光下的侧影" loading="lazy">
+            <div>
+              <div class="name">序册 · 主笔</div>
+              <div class="role">主仆叙事 · 秩序结构考据</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline" id="authorBtn">作者信息</button>
+            <button class="btn btn-outline btn-save" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+            <button class="btn btn-outline" id="copyBtn">复制链接</button>
+            <button class="btn btn-outline" id="shareBtn">分享提示</button>
+            <button class="btn btn-outline" id="reportBtn">内容纠错</button>
+          </div>
+          <p style="font-size:.9rem;color:var(--text-dim);margin-bottom:0">提示：收藏状态本地可见；复制链接后会显示轻提示；纠错入口可提交你对场景或流程的补充意见。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 图片墙 ============ -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">陆 · 意象素材</span>
+        <h2>与主仆暗卫叙事相配的六组意象</h2>
+        <p>物件与光线往往比台词更能定义气氛。以下意象可以用于封面、章节插图或场景开篇描写。</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c93a?auto=format&fit=crop&w=500&q=70" alt="一盏烛火，象征主仆夜谈与暗卫问罪的场景意象" loading="lazy">
+          <figcaption>烛火 · 问话</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=500&q=70" alt="古籍与册记，象征暗卫过失被逐条记录的意象" loading="lazy">
+          <figcaption>册记 · 落印</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=500&q=70" alt="夜色中的长街，象征暗卫巡夜失察的场景意象" loading="lazy">
+          <figcaption>长街 · 巡夜</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=500&q=70" alt="屋檐与飞檐剪影，象征暗卫藏身之所的意象" loading="lazy">
+          <figcaption>檐影 · 潜行</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=70" alt="深夜值守的书案，象征主人处置属下时的肃穆场景" loading="lazy">
+          <figcaption>书案 · 肃堂</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1511300636408-a63a89df3482?auto=format&fit=crop&w=500&q=70" alt="晨雾中的院落，象征惩罚结束后秩序归位的意象" loading="lazy">
+          <figcaption>晨雾 · 归位</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">柒 · 常见问答</span>
+        <h2>关于“主人惩罚属下暗卫犯错”的常见疑问</h2>
+        <p>整理了几条被问得最多的设定问题，点击标题即可展开。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么暗卫犯错后大多不辩解？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>暗卫的训练本身就要求“只报事实、不报情绪”。辩白在他们看来是把责任外部化，等于否认自己对守卫之责的承担。因此沉默不是委屈，而是一种认帐的姿态——把过失完整地接过来。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">惩处戏份怎样写才不失分寸？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>关键是把焦点放在“规则的重申”而非“身体的痛苦”。用问话、录册、调职、禁足这类程序性动作替代直接冲突，既保留张力，也让主仆关系显得有结构。惩罚的尺度越克制，关系的稳固感越强。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">暗卫失职后还能被再次重用吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>可以，而且这正是叙事的价值所在。重用需要一个明确的转折：一次超出预期的护卫、一次主动坦白的过失，或主人一句“册上那一页，我撕了”。没有转折的重用，会让人觉得惩罚形同虚设。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">主人和暗卫可不可以有私人情分？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>可以有，但必须建立在秩序之上。情分不应成为免罚的理由，否则两者的关系会塌陷成单纯的偏袒。更动人的写法是：主人照旧按规处置，却在流程之外多做一件小事——递一件旧衣，留一盏灯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">这类题材适合写多长的篇幅？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>短篇建议围绕单次失职展开，从传唤到收册一气完成；中长篇则适合把一次惩罚写成关系转折点，前铺日常护卫，后接长久信任。篇幅再长，也建议每章至少保留一轮“问话—应责”的对话结构，以维持节奏。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>主人惩罚属下暗卫犯错 · 秩序档案</h4>
+        <p style="font-size:.9rem">一份面向创作者的主仆叙事素材站，围绕暗卫失职、惩处仪式与主仆张力，提供场景、流程、台词与意象记录。所有情节设定均为创作参考，内容以克制的叙事视角组织。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#order">身份秩序</a></li>
+          <li><a href="#scenes">失职场景</a></li>
+          <li><a href="#ritual">惩处仪式</a></li>
+          <li><a href="#mind">心理张力</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多内容</h4>
+        <ul>
+          <li><a href="#dialogue">台词库</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 主人惩罚属下暗卫犯错 · 创作素材档案</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">作者信息</h3>
+    <div id="modalBody"><p>内容由“序册 · 主笔”整理，长期关注主仆叙事中的秩序结构与仪式细节，偏好以克制的笔法呈现冲突。</p></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "主人惩罚属下暗卫犯错",
+  "url": "https://example.com/anzhuweixifan",
+  "description": "主人惩罚属下暗卫犯错主题设定站，梳理主仆身份秩序、暗卫失职场景、惩处仪式与心理张力。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"为什么暗卫犯错后大多不辩解？","acceptedAnswer":{"@type":"Answer","text":"暗卫训练要求只报事实不报情绪，辩白被视为把责任外部化，沉默是一种认帐的姿态。"}},
+    {"@type":"Question","name":"惩处戏份怎样写才不失分寸？","acceptedAnswer":{"@type":"Answer","text":"焦点应放在规则的重申而非身体痛苦，用问话、录册、调职等程序性动作替代直接冲突。"}},
+    {"@type":"Question","name":"暗卫失职后还能被再次重用吗？","acceptedAnswer":{"@type":"Answer","text":"可以，前提是存在明确的转折事件，让惩罚之后的信任重建有落点。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded','false');
+      document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('is-active');});
+      a.classList.add('is-active');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('is-show'); }, 2200);
+  }
+
+  /* 场景筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var scenes = document.querySelectorAll('#sceneGrid .scene');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('is-on'); });
+      c.classList.add('is-on');
+      var f = c.dataset.filter;
+      scenes.forEach(function(s){
+        var show = (f === 'all' || s.dataset.cat === f);
+        s.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('is-liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.querySelector('.heart').textContent = liked ? '♥' : '♡';
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 评论展开 */
+  var moreBtn = document.getElementById('commentMore');
+  moreBtn.addEventListener('click', function(){
+    var hidden = document.querySelectorAll('.hidden-comment');
+    var expanding = hidden[0].hidden;
+    hidden.forEach(function(li){ li.hidden = !expanding; });
+    moreBtn.textContent = expanding ? '收起评论' : '展开更多评论（+2）';
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, html){
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    mask.classList.add('is-open');
+    modalClose.focus();
+  }
+  function closeModal(){ mask.classList.remove('is-open'); }
+  modalClose.addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  document.getElementById('authorBtn').addEventListener('click', function(){
+    openModal('作者信息',
+      '<p><strong>序册 · 主笔</strong><br>主仆叙事与秩序结构考据。</p>' +
+      '<p>长期整理暗卫失职、惩处仪式、主仆张力相关素材，关注如何在克制的叙述里呈现冲突的分量。</p>' +
+      '<p>联系方式：xuce@example.com</p>');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('is-saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏本页' : '☆ 收藏本页';
+    showToast(saved ? '已加入收藏，可在浏览器中随时查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    openModal('分享提示',
+      '<p>可将本页链接发送给同好，或分享至社交平台，方便随时查阅“主人惩罚属下暗卫犯错”的场景与流程素材。</p>' +
+      '<p style="word-break:break-all">' + window.location.href + '</p>');
+  });
+
+  /* 纠错反馈 */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    openModal('内容纠错',
+      '<p>发现场景归类或流程描述有偏差？请写下你的意见：</p>' +
+      '<textarea rows="3" placeholder="例如：巡夜失察这一类，建议补充守备交接环节……"></textarea>' +
+      '<div class="modal-actions"><button class="btn btn-primary" id="reportSend">提交反馈</button></div>');
+    setTimeout(function(){
+      var btn = document.getElementById('reportSend');
+      if(btn){
+        btn.addEventListener('click', function(){
+          closeModal();
+          showToast('反馈已收到，感谢补充');
+        });
+      }
+    }, 30);
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('is-show'); }
+    else { toTop.classList.remove('is-show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
